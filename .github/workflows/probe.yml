@@ -1,0 +1,21 @@
+name: probe
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  p13:
+    name: macos-13
+    runs-on: macos-13
+    steps:
+      - name: Report
+        run: echo "macos-13 ok: $(sw_vers -productVersion) | $(xcodebuild -version | head -1)"
+
+  p15:
+    name: macos-15
+    runs-on: macos-15
+    steps:
+      - name: Report
+        run: echo "macos-15 ok: $(sw_vers -productVersion) | $(xcodebuild -version | head -1)"
